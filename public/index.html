@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evidence Gate blocks obsolete hardware instructions until the evidence earns the right to proceed." />
+    <title>Evidence Gate — AI finds the conflict. Evidence unlocks the action.</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to decision</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Evidence Gate home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>EVIDENCE GATE</span>
+      </a>
+      <div class="top-actions">
+        <span class="sample-pill"><span aria-hidden="true">●</span> Sample project</span>
+        <button class="button button-quiet" id="reset-button" type="button">Reset sample</button>
+      </div>
+    </header>
+
+    <main id="main" class="shell" tabindex="-1">
+      <div class="fixture-warning" role="note"><strong>Reconstructed demo fixture — authentic evidence replacement pending.</strong><span>Software workflow only; no authentic physical evidence is claimed in this build.</span></div>
+      <section class="decision-header" aria-labelledby="decision-title">
+        <div>
+          <p class="eyebrow" id="project-label">TERELIA GARDEN · VALVE 1</p>
+          <h1 id="decision-title">Can we approve today’s Valve 1 wiring instruction?</h1>
+          <p class="decision-scope">Current decision scope: KinCony T16M · OUT1 / COM</p>
+        </div>
+        <button class="guide-button" id="guide-button" type="button" aria-expanded="false" aria-controls="guide-panel">
+          <span>2-minute judge guide</span><span aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <section class="guide-panel" id="guide-panel" hidden>
+        <ol>
+          <li>Analyze the three preloaded sources.</li>
+          <li>Inspect the blocked decision and cited conflict.</li>
+          <li>Use the sample measurement and attest its context.</li>
+          <li>Open the cited current instruction and audit trail.</li>
+        </ol>
+      </section>
+
+      <div id="app" aria-live="polite">
+        <div class="loading-shell">
+          <div class="loading-line loading-title"></div>
+          <div class="loading-line"></div>
+          <div class="loading-grid"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p><strong>Decision support prototype.</strong> Not a certified safety or engineering-approval system.</p>
+      <p>AI proposes · rules gate · people attest</p>
+    </footer>
+
+    <dialog id="source-dialog" class="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">SOURCE EVIDENCE</p><h2 id="source-title">Evidence</h2></div><button class="icon-button" data-close-dialog="source-dialog" aria-label="Close source">×</button></div>
+      <div id="source-content"></div>
+    </dialog>
+
+    <dialog id="validation-dialog" class="dialog dialog-wide">
+      <form id="attestation-form" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">VALIDATION REQUIRED</p><h2>Attest the current observation</h2></div><button class="icon-button" data-close-dialog="validation-dialog" aria-label="Close validation">×</button></div>
+        <div class="fallback-callout"><span aria-hidden="true">i</span><p><strong>Sample validation evidence.</strong> The candidate reading is prepared for this reconstructed fixture. It becomes accepted only after you confirm its context.</p></div>
+        <div class="measurement-card">
+          <div class="meter-visual" aria-label="Illustrative multimeter display reading 12.2 volts"><span>12.2</span><small>V DC</small></div>
+          <div><span class="candidate-label">AI-extracted candidate — not yet verified</span><h3>12.2 V</h3><p>OUT1 to COM · commanded on</p></div>
+        </div>
+        <div class="form-grid">
+          <label>Verified by<input name="actor" value="Demo reviewer" required /></label>
+          <label>Device<select name="deviceId" required><option value="kincony-t16m-bench-a">KinCony T16M · Bench A</option></select></label>
+          <label>Terminals<input name="terminals" value="OUT1 to COM" required /></label>
+          <label>Operating state<select name="operatingState" required><option value="commanded on">Commanded on</option><option value="commanded off">Commanded off</option></select></label>
+          <label>Value<input name="value" type="number" step="0.1" value="12.2" required /></label>
+          <label>Unit<select name="unit" required><option value="V DC">V DC</option></select></label>
+          <label class="span-2">Observed at<input name="observedAt" type="datetime-local" id="observed-at" required /></label>
+        </div>
+        <label class="check-row"><input name="confirmed" type="checkbox" required /><span>I performed or verified this measurement and confirm the device, terminals, state, value, and unit above.</span></label>
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+        <div class="dialog-actions"><button class="button button-quiet" data-close-dialog="validation-dialog" type="button">Cancel</button><button class="button button-primary" type="submit">Accept evidence &amp; re-evaluate</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="audit-dialog" class="dialog dialog-wide">
+      <div class="dialog-head"><div><p class="eyebrow">APPEND-ONLY HISTORY</p><h2>Decision audit trail</h2></div><button class="icon-button" data-close-dialog="audit-dialog" aria-label="Close audit trail">×</button></div>
+      <div id="audit-content" class="audit-list"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

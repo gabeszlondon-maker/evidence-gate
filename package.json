@@ -1,0 +1,19 @@
+{
+  "name": "evidence-gate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence Gate — a deterministic evidence gate for hardware teams.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/rules.test.js",
+    "build": "node scripts/build.js",
+    "validate:evidence": "node scripts/validate-evidence.js",
+    "submission:check": "node scripts/submission-check.js",
+    "check": "node --check server.js && node --check public/app.js && node --test tests/rules.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
