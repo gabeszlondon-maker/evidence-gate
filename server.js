@@ -157,7 +157,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+server.listen(PORT, "0.0.0.0", () => {
   process.stdout.write(`Evidence Gate server ready at http://127.0.0.1:${PORT}\n`);
 });
 
