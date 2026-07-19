@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: evidence-gate
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: cd dist && node server.js
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: OPENAI_MODEL
+        value: gpt-5.6-luna
+      - key: OPENAI_API_KEY
+        sync: false
