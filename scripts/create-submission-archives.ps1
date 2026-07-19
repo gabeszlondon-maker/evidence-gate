@@ -61,7 +61,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Production build failed; archives were not cre
 $sourceStage = Join-Path $stageRoot 'source'
 New-Item -ItemType Directory -Path $sourceStage -Force | Out-Null
 foreach ($item in Get-ChildItem -LiteralPath $projectRoot -Force) {
-  if ($item.Name -in @('.git', 'node_modules', 'work', 'dist', 'outputs', 'submission', '.env', '.env.local')) { continue }
+  if ($item.Name -in @('.git', 'node_modules', 'work', 'dist', 'outputs', '.env', '.env.local')) { continue }
   if ($item.Extension -in @('.log', '.zip')) { continue }
   if ($item.PSIsContainer) { Copy-SanitizedTree -Source $item.FullName -Destination (Join-Path $sourceStage $item.Name) }
   else { Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $sourceStage $item.Name) }

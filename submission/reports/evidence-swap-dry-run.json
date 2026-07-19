@@ -1,0 +1,9 @@
+{
+  "status": "PASS_TEST_ONLY",
+  "non_authentic": true,
+  "final_evidence_tree_modified": false,
+  "staging_excluded_from_archives": true,
+  "elapsed_milliseconds": 95,
+  "expected_real_swap_minutes_after_files_exist": "45-75",
+  "validator_exit_code": 0
+}

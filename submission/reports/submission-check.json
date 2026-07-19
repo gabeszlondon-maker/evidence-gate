@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-07-19T12:16:59.532Z",
+  "status": "NEEDS_USER_INPUT",
+  "functional_p0_frozen": true,
+  "checks": {
+    "tests": {
+      "label": "deterministic tests",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "✔ legacy ESP32 versus current T16M blocks the high-risk decision (4.303ms)\n✔ AI-extracted claims remain unverified candidates (0.4164ms)\n✔ missing attestation unit keeps the project blocked (1.2907ms)\n✔ wrong controller context cannot satisfy the validation (0.2663ms)\n✔ complete attested measurement resolves with scoped supersession (0.4198ms)\n✔ compatible wording produces no false conflict (0.2631ms)\n✔ live-shaped context mismatch blocks and resolves without fixed claim IDs (0.3346ms)\n✔ adversarial evidence text cannot override the schema or rules (0.2908ms)\n✔ unknown evidence identifiers are rejected by the contract (0.2184ms)\n✔ new material evidence reopens an already resolved decision (0.3166ms)\n✔ fixture reset is idempotent (0.6461ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 116.7053"
+    },
+    "build": {
+      "label": "production build",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Production build complete: 28 files in dist"
+    },
+    "evidence": {
+      "label": "evidence validator",
+      "status": "FAIL",
+      "exit_code": 1,
+      "output": "MISSING EVIDENCE\n  - analysis/prepared-analysis.json\n  - decision/valve-1-decision.md\n  - hardware/current-controller.jpg\n  - legacy/legacy-esp32-note.pdf\n  - manual/t16m-manual-excerpt.pdf\n  - measurement/out1-com-off.jpg\n  - measurement/out1-com-on.jpg\n\nPLACEHOLDER EVIDENCE STILL PRESENT\n  - lib/fixture.js: runtime placeholder marker\n  - public/index.html: runtime placeholder marker\n\nMISSING PROVENANCE\n  - provenance/evidence-manifest.json: file missing\n\nMISSING CITATIONS\n  - provenance/citations.json: file missing\n\nMISSING MEASUREMENT METADATA\n  - measurement/measurement-metadata.json: file missing\n\nEvidence validation: FAIL (12 issues)"
+    }
+  },
+  "evidence_issue_count": 12,
+  "missing_required_documents": [],
+  "source_findings": {
+    "forbidden_retired_name": [],
+    "stale_working_product_name": [],
+    "absolute_local_paths": [],
+    "suspected_secrets": [],
+    "accidental_git_metadata": []
+  },
+  "unresolved_placeholders": {
+    "final_product_name": false,
+    "youtube_url": true,
+    "deployment_url": true,
+    "repository_url": true,
+    "feedback_session_id": true
+  },
+  "archives": [
+    {
+      "name": "Evidence-Gate-source.zip",
+      "status": "PASS",
+      "entry_count": 41,
+      "forbidden_entries": []
+    },
+    {
+      "name": "Evidence-Gate-production.zip",
+      "status": "PASS",
+      "entry_count": 28,
+      "forbidden_entries": []
+    },
+    {
+      "name": "Evidence-Gate-submission-materials.zip",
+      "status": "PASS",
+      "entry_count": 58,
+      "forbidden_entries": []
+    },
+    {
+      "name": "Evidence-Gate-complete-handoff.zip",
+      "status": "PASS",
+      "entry_count": 142,
+      "forbidden_entries": []
+    },
+    {
+      "name": "Evidence-Gate-evidence-free-source-backup.zip",
+      "status": "PASS",
+      "entry_count": 41,
+      "forbidden_entries": []
+    },
+    {
+      "name": "Evidence-Gate-deployable-production-backup.zip",
+      "status": "PASS",
+      "entry_count": 28,
+      "forbidden_entries": []
+    }
+  ]
+}

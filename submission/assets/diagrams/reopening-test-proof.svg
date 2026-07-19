@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Deterministic reopening proof</title>
+  <desc id="desc">New material evidence moves a previously safe case back to review required. This is test proof, not an interactive P0 control.</desc>
+  <rect width="1440" height="900" fill="#071313"/>
+  <text x="110" y="120" fill="#77d6b3" font-family="monospace" font-size="19" font-weight="700" letter-spacing="3">DETERMINISTIC SOFTWARE PROOF</text>
+  <text x="110" y="190" fill="#eaf7f2" font-family="Arial, sans-serif" font-size="52" font-weight="700">New material evidence reopens the case</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="110" y="300" width="340" height="220" rx="20" fill="#0d2420" stroke="#2d5a4c" stroke-width="2"/>
+    <text x="145" y="355" fill="#eaf7f2" font-size="27" font-weight="700">Prior state</text>
+    <text x="145" y="410" fill="#b8d5cc" font-size="21">safe_to_proceed</text>
+    <text x="145" y="450" fill="#b8d5cc" font-size="19">Scoped approval recorded.</text>
+    <text x="485" y="420" fill="#77d6b3" font-size="52">→</text>
+    <rect x="550" y="300" width="340" height="220" rx="20" fill="#0d2420" stroke="#2d5a4c" stroke-width="2"/>
+    <text x="585" y="355" fill="#eaf7f2" font-size="27" font-weight="700">Trigger</text>
+    <text x="585" y="410" fill="#b8d5cc" font-size="20">New material evidence arrives.</text>
+    <text x="585" y="450" fill="#b8d5cc" font-size="19">Earlier scope no longer controls.</text>
+    <text x="925" y="420" fill="#77d6b3" font-size="52">→</text>
+    <rect x="990" y="300" width="340" height="220" rx="20" fill="#2b2413" stroke="#e4b864" stroke-width="2"/>
+    <text x="1025" y="355" fill="#eaf7f2" font-size="27" font-weight="700">Required state</text>
+    <text x="1025" y="410" fill="#ffd888" font-size="21">review_required</text>
+    <text x="1025" y="450" fill="#b8d5cc" font-size="19">Human validation runs again.</text>
+    <rect x="110" y="590" width="540" height="56" rx="9" fill="none" stroke="#e4b864" stroke-width="2"/>
+    <text x="135" y="626" fill="#ffd888" font-size="19" font-weight="700" letter-spacing="1">TEST PROOF — NOT AN INTERACTIVE P0 CONTROL</text>
+    <text x="110" y="705" fill="#b8d5cc" font-size="20">Verified by tests/rules.test.js. Model output cannot set VERIFIED or SAFE states.</text>
+  </g>
+  <rect x="0" y="824" width="1440" height="76" fill="#4a3011"/>
+  <text x="720" y="870" text-anchor="middle" fill="#ffdda2" font-family="Arial, sans-serif" font-size="20" font-weight="700">Reconstructed demo fixture — authentic evidence replacement pending. No authentic physical evidence is claimed.</text>
+</svg>

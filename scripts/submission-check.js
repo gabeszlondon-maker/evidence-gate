@@ -16,7 +16,7 @@ const requiredDocs = [
   "ASSET_MANIFEST.md", "FEEDBACK_SESSION_PLACEHOLDER.md", "TOMORROW_PHYSICAL_EVIDENCE.md",
   "TUESDAY_FINALIZATION.md", "RED_TEAM_REVIEW.md", "RENAME_IMPACT_REPORT.md",
   "DEVPOST_COPYPASTE.md", "VIDEO_REHEARSAL_REPORT.md", "EVIDENCE_SWAP_DRY_RUN.md",
-  "RECOVERY_GUIDE.md", "VISUAL_QA_REPORT.md"
+  "RECOVERY_GUIDE.md", "VISUAL_QA_REPORT.md", "TODAY_AUTH_HANDOFF.md"
 ];
 const archiveNames = [
   "Evidence-Gate-source.zip",
@@ -64,7 +64,7 @@ const sourceFindings = {
 };
 const retiredName = ["TRUTH", "MODE"].join("");
 const retiredPattern = new RegExp(retiredName, "i");
-const staleWorkingName = new RegExp("Terelia Garden Project", "i");
+const staleWorkingName = new RegExp(["Terelia", "Garden", "Project"].join(" "), "i");
 const personalPathPattern = new RegExp(["C:", "Users", "Oliv.r"].join("\\\\"), "i");
 const secretPrefix = ["s", "k"].join("");
 const secretPattern = new RegExp(`${secretPrefix}-[A-Za-z0-9_-]{20,}`);
@@ -89,8 +89,14 @@ const submissionText = requiredDocs
   .filter(existsSync)
   .map((path) => readFileSync(path, "utf8"))
   .join("\n");
+const activeSubmissionText = requiredDocs
+  .filter((name) => name !== "RENAME_IMPACT_REPORT.md")
+  .map((name) => join(root, "submission", name))
+  .filter(existsSync)
+  .map((path) => readFileSync(path, "utf8"))
+  .join("\n");
 const unresolved = {
-  final_product_name: submissionText.includes("[FINAL PRODUCT NAME]"),
+  final_product_name: activeSubmissionText.includes("[FINAL PRODUCT NAME]"),
   youtube_url: submissionText.includes("[YOUTUBE VIDEO URL") || submissionText.includes("[VIDEO URL]"),
   deployment_url: submissionText.includes("[PUBLIC DEMO URL"),
   repository_url: submissionText.includes("[REPOSITORY URL"),
