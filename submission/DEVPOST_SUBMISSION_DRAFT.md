@@ -30,7 +30,7 @@ Evidence Gate creates a cited decision state from mixed hardware-project evidenc
 
 ### How we built it
 
-The P0 is a dependency-light Node.js application with a same-origin API and accessible browser workspace. OpenAI calls stay server-side. The Responses API uses `gpt-5.6-luna` and strict structured output. Known evidence IDs and source locators are validated before candidate claims enter state. Session state is isolated with an HTTP-only cookie. The rule engine owns every authoritative transition. Eleven deterministic scenarios exercise unsafe conflicts, no-AI-promotion, incomplete attestation, wrong-device evidence, compatible wording, dynamic model claim IDs, prompt injection, unknown evidence, reopening, and reset.
+The P0 is a dependency-light Node.js application with a same-origin API and accessible browser workspace. OpenAI calls stay server-side. The Responses API uses `gpt-5.6-luna` and strict structured output. Known evidence IDs and source locators are validated before candidate claims enter state. Session state is isolated with an HTTP-only cookie. The rule engine owns every authoritative transition. Twenty-one deterministic scenarios exercise unsafe conflicts, no-AI-promotion, incomplete attestation, wrong-device evidence, compatible wording, dynamic model claim IDs, prompt injection, unknown evidence, reopening, reset, validation phases, source-modal presentation, and clean form state after reset.
 
 ### GPT-5.6
 
@@ -50,7 +50,7 @@ The hardest problem was separating semantic intelligence from authority. Model o
 - Deterministic blocked-to-resolved workflow with complete attestation.
 - Scoped supersession and append-only audit history.
 - Citation allow-list for the final instruction.
-- Eleven passing deterministic scenarios.
+- Twenty-one passing deterministic scenarios.
 - Resettable no-login judge fixture and production build.
 
 Authentic physical evidence, public deployment, external users, and final video are not yet claimed.

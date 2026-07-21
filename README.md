@@ -15,7 +15,7 @@ Evidence Gate turns mixed project artifacts into cited candidate claims, blocks 
 ## Verified production state
 
 - Authentic KinCony T16M evidence is integrated with measurement metadata, provenance, citations, and attestation.
-- **19/19 deterministic tests passed.**
+- **21/21 deterministic tests passed.**
 - The post-live evidence validator passed.
 - The production build passed with **42 files**.
 - The Render deployment is live.

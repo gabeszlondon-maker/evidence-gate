@@ -19,7 +19,7 @@ Final identity: `Evidence Gate`. Bracketed production cues are not spoken.
 
 ## Required closing technical overlay
 
-Show, without pausing narration: `gpt-5.6-luna · strict structured output · 11 deterministic scenarios · model proposes · rules gate · human attests`.
+Show, without pausing narration: `gpt-5.6-luna · strict structured output · 21 deterministic scenarios · model proposes · rules gate · human attests`.
 
 ## Backup 30-second script
 

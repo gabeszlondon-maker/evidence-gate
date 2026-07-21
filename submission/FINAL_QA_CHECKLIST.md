@@ -16,7 +16,7 @@
 
 ## Product
 
-- [ ] Eleven tests pass.
+- [ ] Twenty-one tests pass.
 - [ ] Live `gpt-5.6-luna` run succeeds twice.
 - [ ] Model claims remain candidate/unverified.
 - [ ] Incomplete attestation remains blocked.

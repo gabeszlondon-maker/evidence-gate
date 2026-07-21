@@ -8,7 +8,7 @@ Codex contributed concrete work across the build:
 - separated GPT candidate analysis from deterministic authority;
 - implemented server-only Responses integration, session state, reset, security headers, and failure fallback;
 - implemented high-risk blocking, attestation completeness, scoped supersession, reopening, and citation allow-listing;
-- created eleven deterministic scenarios, including prompt injection and noncanonical live claim IDs;
+- created and expanded twenty-one deterministic scenarios, including prompt injection, noncanonical live claim IDs, validation phases, source-modal presentation, and clean form state after reset;
 - diagnosed a live-run defect where fixed fixture claim IDs did not generalize, then repaired it through evidence-ID mapping and a context rule;
 - built the evidence validator, secret/name/path scans, production build, and archive verification;
 - prepared the judge guide, video package, deployment plan, repository export, and submission QA.

@@ -10,7 +10,7 @@
 ## Final production state
 
 - Final production commit: `322bba49fc28a836b2c3436a5057afe49570d065`
-- Tests: **19/19 PASS**
+- Tests: **21/21 PASS**
 - Post-live evidence validator: **PASS**
 - Production build: **PASS — 42 files**
 - Production URL: <https://evidence-gate.onrender.com>
@@ -138,7 +138,7 @@ npm run build
 npm run submission:check
 ```
 
-Nineteen deterministic scenarios cover blocking, no AI promotion, missing metadata, wrong device, complete attestation, compatible wording, live-shaped noncanonical claim IDs, adversarial evidence, unknown evidence IDs, reopening, reset, validation phases, and the bilingual legacy-source modal.
+Twenty-one deterministic scenarios cover blocking, no AI promotion, missing metadata, wrong device, complete attestation, compatible wording, live-shaped noncanonical claim IDs, adversarial evidence, unknown evidence IDs, reopening, reset, validation phases, the bilingual legacy-source modal, and clean attestation-form state after reset.
 
 ## Deployment
 
