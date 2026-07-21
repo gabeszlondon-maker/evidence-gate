@@ -1,4 +1,5 @@
 import { deriveConflictOrigin } from "./conflict-origin.js";
+import { sourceExcerptPresentation } from "./source-modal.js";
 
 const app = document.querySelector("#app");
 const resetButton = document.querySelector("#reset-button");
@@ -230,10 +231,17 @@ function bindSourceButtons() {
 function openSource(id) {
   const item = state.evidence.find((evidence) => evidence.id === id);
   if (!item) return;
+  const presentation = sourceExcerptPresentation(item);
+  const excerptMarkup = presentation.translationText
+    ? `<p class="eyebrow">${escapeHtml(presentation.originalLabel)}</p>
+       <blockquote class="source-quote source-quote-original" lang="${escapeHtml(presentation.originalLanguage)}"><em>„${escapeHtml(presentation.originalText)}”</em></blockquote>
+       <p class="eyebrow source-translation-label">${escapeHtml(presentation.translationLabel)}</p>
+       <blockquote class="source-quote" lang="${escapeHtml(presentation.translationLanguage)}">${escapeHtml(presentation.translationText)}</blockquote>`
+    : `<p class="eyebrow">${escapeHtml(presentation.originalLabel)}</p><blockquote class="source-quote">${escapeHtml(presentation.originalText)}</blockquote>`;
   document.querySelector("#source-title").textContent = item.title;
   document.querySelector("#source-content").innerHTML = `
     <div class="source-meta"><div><span>Device / revision</span><strong>${escapeHtml(item.version)}</strong></div><div><span>Evidence status</span><strong>${escapeHtml(item.status)}</strong></div><div><span>Source or observer</span><strong>${escapeHtml(item.authorOrActor)}</strong></div><div><span>Fixture provenance</span><strong>${escapeHtml(item.rightsLabel)}</strong></div></div>
-    <p class="eyebrow">EXACT SUPPORTING EXCERPT</p><blockquote class="source-quote">${escapeHtml(item.excerpt)}</blockquote><p class="locator">${escapeHtml(item.locator)}</p>`;
+    ${excerptMarkup}<p class="locator">${escapeHtml(item.locator)}</p>`;
   sourceDialog.showModal();
 }
 
