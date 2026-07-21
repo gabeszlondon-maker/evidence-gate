@@ -1,5 +1,6 @@
 import { deriveConflictOrigin } from "./conflict-origin.js";
 import { sourceExcerptPresentation } from "./source-modal.js";
+import { resetAttestationForm } from "./validation-form.js";
 
 const app = document.querySelector("#app");
 const resetButton = document.querySelector("#reset-button");
@@ -195,8 +196,7 @@ async function analyze() {
 }
 
 function openValidation() {
-  document.querySelector("#observed-at").value = "2026-07-21T01:27";
-  formError.hidden = true;
+  resetAttestationForm(form, formError);
   validationDialog.showModal();
 }
 
@@ -252,6 +252,7 @@ function openAudit() {
 
 async function reset() {
   resetButton.disabled = true;
+  resetAttestationForm(form, formError);
   try {
     state = await api("/api/demo/reset", { method: "POST", body: "{}" });
     render();

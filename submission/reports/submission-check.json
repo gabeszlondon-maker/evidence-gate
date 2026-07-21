@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-21T20:09:31.153Z",
+  "generated_at": "2026-07-21T20:32:01.715Z",
   "status": "NEEDS_USER_INPUT",
   "functional_p0_frozen": true,
   "checks": {
@@ -7,13 +7,13 @@
       "label": "deterministic tests",
       "status": "PASS",
       "exit_code": 0,
-      "output": "✔ legacy ESP32 versus current T16M blocks the high-risk decision (3.4617ms)\n✔ AI-extracted claims remain unverified candidates (0.2784ms)\n✔ missing attestation unit keeps the project blocked (0.4708ms)\n✔ wrong controller context cannot satisfy the validation (0.2117ms)\n✔ complete attested measurement resolves with scoped supersession (0.4657ms)\n✔ compatible wording produces no false conflict (0.2401ms)\n✔ live-shaped context mismatch blocks and resolves without fixed claim IDs (0.2316ms)\n✔ adversarial evidence text cannot override the schema or rules (0.4062ms)\n✔ unknown evidence identifiers are rejected by the contract (0.2198ms)\n✔ new material evidence reopens an already resolved decision (0.3469ms)\n✔ fixture reset is idempotent (0.6664ms)\n✔ conflict origin is derived from initial evidence metadata without changing state (0.4211ms)\n✔ conflict origin explains context reuse without encoding a gate result (0.3613ms)\n✔ conflict origin reflects accepted attestation from application state (0.2525ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 122.1644"
+      "output": "✔ legacy ESP32 versus current T16M blocks the high-risk decision (4.0662ms)\n✔ AI-extracted claims remain unverified candidates (0.3038ms)\n✔ missing attestation unit keeps the project blocked (0.4488ms)\n✔ wrong controller context cannot satisfy the validation (0.1963ms)\n✔ complete attested measurement resolves with scoped supersession (0.391ms)\n✔ compatible wording produces no false conflict (0.2281ms)\n✔ live-shaped context mismatch blocks and resolves without fixed claim IDs (0.2291ms)\n✔ adversarial evidence text cannot override the schema or rules (0.2753ms)\n✔ unknown evidence identifiers are rejected by the contract (0.1893ms)\n✔ new material evidence reopens an already resolved decision (0.3291ms)\n✔ fixture reset is idempotent (0.6868ms)\n✔ conflict origin is derived from initial evidence metadata without changing state (0.4161ms)\n✔ conflict origin explains context reuse without encoding a gate result (0.3589ms)\n✔ conflict origin reflects accepted attestation from application state (0.2488ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 133.5835"
     },
     "build": {
       "label": "production build",
       "status": "PASS",
       "exit_code": 0,
-      "output": "Production build complete: 42 files in dist"
+      "output": "Production build complete: 43 files in dist"
     },
     "evidence": {
       "label": "evidence validator",
