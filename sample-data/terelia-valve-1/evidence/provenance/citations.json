@@ -17,7 +17,7 @@
     {
       "evidence_id": "ev-attested-measurement-on",
       "claim_key": "out1-commanded-on-observation",
-      "excerpt": "Meter display reads 1.189 with DC, V, and Auto Range visible; OUT1 indicator is illuminated and OUT2 indicator is dark.",
+      "excerpt": "Meter display reads 11.89 with DC, V, and Auto Range visible; OUT1 indicator is illuminated and OUT2 indicator is dark.",
       "locator": "Full frame · meter upper-right; controller indicators lower-center; probe contacts lower-center/right",
       "public_label": "Authentic OUT1 on-state bench observation"
     },

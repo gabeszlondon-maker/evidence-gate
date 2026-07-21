@@ -18,7 +18,7 @@ I confirm these displayed observations:
 | Commanded state | Visible output indicators | Displayed value | Evidence file |
 |---|---|---:|---|
 | OUT1 off | OUT1 dark; OUT2 illuminated | 1.546 V DC | `out1-com-off.jpg` |
-| OUT1 on | OUT1 illuminated; OUT2 dark | 1.189 V DC | `out1-com-on.jpg` |
+| OUT1 on | OUT1 illuminated; OUT2 dark | 11.89 V DC | `out1-com-on.jpg` |
 
 I confirm that the recorded device, terminals, operating states, values, units, time, conditions, and linked evidence files reflect what was observed during the continuous source recording. I made the recording, hold the usage rights, and authorize its public use in the Build Week demo. I approve removal of exact location metadata and require no further redaction.
 

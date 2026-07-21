@@ -28,7 +28,7 @@ function completeAttestation(overrides = {}) {
     deviceId: "kincony-t16m-bench-a",
     terminals: "OUT1 to COM",
     operatingState: "commanded on",
-    value: 1.189,
+    value: 11.89,
     unit: "V DC",
     observedAt: "2026-07-21T01:27:47.505+02:00",
     confirmed: true,
@@ -167,6 +167,6 @@ test("conflict origin reflects accepted attestation from application state", () 
   assert.equal(origin.validation.missing, false);
   assert.equal(origin.validation.evidenceId, "ev-attested-measurement");
   assert.deepEqual(origin.validation.labels, ["Real evidence"]);
-  assert.match(origin.validation.detail, /1\.189 V DC across OUT1 to COM/);
+  assert.match(origin.validation.detail, /11\.89 V DC across OUT1 to COM/);
   assert.equal(result.state.projectState, "safe_to_proceed");
 });

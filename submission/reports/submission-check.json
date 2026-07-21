@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-19T12:16:59.532Z",
+  "generated_at": "2026-07-21T20:09:31.153Z",
   "status": "NEEDS_USER_INPUT",
   "functional_p0_frozen": true,
   "checks": {
@@ -7,22 +7,22 @@
       "label": "deterministic tests",
       "status": "PASS",
       "exit_code": 0,
-      "output": "✔ legacy ESP32 versus current T16M blocks the high-risk decision (4.303ms)\n✔ AI-extracted claims remain unverified candidates (0.4164ms)\n✔ missing attestation unit keeps the project blocked (1.2907ms)\n✔ wrong controller context cannot satisfy the validation (0.2663ms)\n✔ complete attested measurement resolves with scoped supersession (0.4198ms)\n✔ compatible wording produces no false conflict (0.2631ms)\n✔ live-shaped context mismatch blocks and resolves without fixed claim IDs (0.3346ms)\n✔ adversarial evidence text cannot override the schema or rules (0.2908ms)\n✔ unknown evidence identifiers are rejected by the contract (0.2184ms)\n✔ new material evidence reopens an already resolved decision (0.3166ms)\n✔ fixture reset is idempotent (0.6461ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 116.7053"
+      "output": "✔ legacy ESP32 versus current T16M blocks the high-risk decision (3.4617ms)\n✔ AI-extracted claims remain unverified candidates (0.2784ms)\n✔ missing attestation unit keeps the project blocked (0.4708ms)\n✔ wrong controller context cannot satisfy the validation (0.2117ms)\n✔ complete attested measurement resolves with scoped supersession (0.4657ms)\n✔ compatible wording produces no false conflict (0.2401ms)\n✔ live-shaped context mismatch blocks and resolves without fixed claim IDs (0.2316ms)\n✔ adversarial evidence text cannot override the schema or rules (0.4062ms)\n✔ unknown evidence identifiers are rejected by the contract (0.2198ms)\n✔ new material evidence reopens an already resolved decision (0.3469ms)\n✔ fixture reset is idempotent (0.6664ms)\n✔ conflict origin is derived from initial evidence metadata without changing state (0.4211ms)\n✔ conflict origin explains context reuse without encoding a gate result (0.3613ms)\n✔ conflict origin reflects accepted attestation from application state (0.2525ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 122.1644"
     },
     "build": {
       "label": "production build",
       "status": "PASS",
       "exit_code": 0,
-      "output": "Production build complete: 28 files in dist"
+      "output": "Production build complete: 42 files in dist"
     },
     "evidence": {
       "label": "evidence validator",
-      "status": "FAIL",
-      "exit_code": 1,
-      "output": "MISSING EVIDENCE\n  - analysis/prepared-analysis.json\n  - decision/valve-1-decision.md\n  - hardware/current-controller.jpg\n  - legacy/legacy-esp32-note.pdf\n  - manual/t16m-manual-excerpt.pdf\n  - measurement/out1-com-off.jpg\n  - measurement/out1-com-on.jpg\n\nPLACEHOLDER EVIDENCE STILL PRESENT\n  - lib/fixture.js: runtime placeholder marker\n  - public/index.html: runtime placeholder marker\n\nMISSING PROVENANCE\n  - provenance/evidence-manifest.json: file missing\n\nMISSING CITATIONS\n  - provenance/citations.json: file missing\n\nMISSING MEASUREMENT METADATA\n  - measurement/measurement-metadata.json: file missing\n\nEvidence validation: FAIL (12 issues)"
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Evidence validation phase: post-live\n\nMISSING EVIDENCE\n  none\n\nPLACEHOLDER EVIDENCE STILL PRESENT\n  none\n\nMISSING PROVENANCE\n  none\n\nMISSING CITATIONS\n  none\n\nMISSING MEASUREMENT METADATA\n  none\n\nEvidence validation: PASS"
     }
   },
-  "evidence_issue_count": 12,
+  "evidence_issue_count": null,
   "missing_required_documents": [],
   "source_findings": {
     "forbidden_retired_name": [],
@@ -41,38 +41,32 @@
   "archives": [
     {
       "name": "Evidence-Gate-source.zip",
-      "status": "PASS",
-      "entry_count": 41,
+      "status": "MISSING",
       "forbidden_entries": []
     },
     {
       "name": "Evidence-Gate-production.zip",
-      "status": "PASS",
-      "entry_count": 28,
+      "status": "MISSING",
       "forbidden_entries": []
     },
     {
       "name": "Evidence-Gate-submission-materials.zip",
-      "status": "PASS",
-      "entry_count": 58,
+      "status": "MISSING",
       "forbidden_entries": []
     },
     {
       "name": "Evidence-Gate-complete-handoff.zip",
-      "status": "PASS",
-      "entry_count": 142,
+      "status": "MISSING",
       "forbidden_entries": []
     },
     {
       "name": "Evidence-Gate-evidence-free-source-backup.zip",
-      "status": "PASS",
-      "entry_count": 41,
+      "status": "MISSING",
       "forbidden_entries": []
     },
     {
       "name": "Evidence-Gate-deployable-production-backup.zip",
-      "status": "PASS",
-      "entry_count": 28,
+      "status": "MISSING",
       "forbidden_entries": []
     }
   ]

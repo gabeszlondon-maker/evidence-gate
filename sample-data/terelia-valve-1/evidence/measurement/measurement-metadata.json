@@ -18,7 +18,7 @@
       "visible_state": "OUT1 indicator dark; OUT2 indicator illuminated"
     },
     "commanded_on": {
-      "value": 1.189,
+      "value": 11.89,
       "evidence_id": "ev-attested-measurement-on",
       "observed_at": "2026-07-21T01:27:47.505+02:00",
       "source_pts_seconds": 53.505,

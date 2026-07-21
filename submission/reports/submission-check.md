@@ -4,7 +4,7 @@ Overall: **NEEDS_USER_INPUT**
 
 - Deterministic tests: PASS
 - Production build: PASS
-- Evidence validation: FAIL (12 expected issue(s))
+- Evidence validation: PASS
 - Required documents missing: 0
 - Forbidden retired-name references: 0
 - Stale working-product-name references: 0
@@ -21,11 +21,11 @@ Overall: **NEEDS_USER_INPUT**
 
 ## Archives
 
-- Evidence-Gate-source.zip: PASS (41 entries)
-- Evidence-Gate-production.zip: PASS (28 entries)
-- Evidence-Gate-submission-materials.zip: PASS (58 entries)
-- Evidence-Gate-complete-handoff.zip: PASS (142 entries)
-- Evidence-Gate-evidence-free-source-backup.zip: PASS (41 entries)
-- Evidence-Gate-deployable-production-backup.zip: PASS (28 entries)
+- Evidence-Gate-source.zip: MISSING
+- Evidence-Gate-production.zip: MISSING
+- Evidence-Gate-submission-materials.zip: MISSING
+- Evidence-Gate-complete-handoff.zip: MISSING
+- Evidence-Gate-evidence-free-source-backup.zip: MISSING
+- Evidence-Gate-deployable-production-backup.zip: MISSING
 
 Expected authentic-evidence gaps are reported, never waived. See the evidence validator output in the JSON report.

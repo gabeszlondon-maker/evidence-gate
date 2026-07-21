@@ -143,7 +143,7 @@
       "redactions": [
         "None"
       ],
-      "sha256": "327e820acdba6cd28af3991c3911bf2fdb92c3363fe4f1280743ea6cca89e1e7",
+      "sha256": "0b556588986bf949c66bbfb62b599efc7c9508ca2b21f005f95d9bbb6ea43688",
       "decision_scope": "terelia-valve-1 / KinCony T16M / Valve One",
       "legacy_status": "SUPERSEDED only within this decision scope"
     }
