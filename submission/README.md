@@ -5,7 +5,23 @@
 **Tagline:** AI finds the conflict. Evidence unlocks the action.  
 **Demonstration project:** Terelia Garden · Wrong Wire  
 **Competition category:** Work and Productivity  
-**Status:** Functional P0 passes locally. Authentic physical evidence, public deployment, final video, and submission identifiers remain to be inserted.
+**Status:** Authentic evidence integrated and production workflow manually verified on the live Render deployment.
+
+## Final production state
+
+- Final production commit: `322bba49fc28a836b2c3436a5057afe49570d065`
+- Tests: **19/19 PASS**
+- Post-live evidence validator: **PASS**
+- Production build: **PASS — 42 files**
+- Production URL: <https://evidence-gate.onrender.com>
+- Render deployment: **Live**
+- Manual production workflow QA: **PASS**
+- Legacy source localization/source-modal QA: **PASS**
+- The OpenAI workflow was not rerun for the localization-only release.
+- The legacy PDF and its SHA-256 remain unchanged.
+- Prepared analysis, citations, evidence classifications, and workflow logic remain unchanged.
+
+The T16M actuator-cycle firmware remains a **CONTROLLED RECONSTRUCTION**. It is not a byte-identical historical recovery and is not physically validated pilot firmware.
 
 ## One-sentence explanation
 
@@ -19,7 +35,7 @@ Hardware prototypes change faster than their notes, chats, manuals, and photos. 
 
 The demo asks one question: **Can we approve today's Valve 1 wiring instruction?** A legacy ESP32 relay note describes one power path. The current T16M documentation and controller identity describe a different device context. GPT-5.6 extracts candidate claims and exact source locators. Application rules detect an unresolved high-risk context mismatch and set **Unsafe to proceed**. The system requests an OUT1-to-COM measurement. Only after a person confirms the device, terminals, operating state, reading, unit, actor, and time can the rule engine resolve the case, scope the old note as superseded, and expose a cited current instruction.
 
-The repository currently contains a visibly labelled reconstructed demo fixture. Authentic photographs, readings, provenance, and citations will replace it before submission.
+The repository contains the attested T16M physical observations, their measurement metadata and provenance, the original legacy ESP32-C3 source export, and a rights-clean current-source summary. The controlled actuator-cycle firmware limitation remains explicit.
 
 ## Complete workflow
 
@@ -112,7 +128,7 @@ Open `http://127.0.0.1:4173`.
 npm run validate:evidence
 ```
 
-The validator reports missing evidence, remaining reconstructed markers, missing provenance, missing citations, and incomplete measurement metadata. It intentionally fails until authentic evidence is complete.
+The validator reports missing evidence, remaining placeholder markers, missing provenance, missing citations, incomplete measurement metadata, and invalid post-live analysis provenance. The final post-live run passes with zero issues.
 
 ## Tests and build
 
@@ -122,11 +138,11 @@ npm run build
 npm run submission:check
 ```
 
-Eleven deterministic scenarios cover blocking, no AI promotion, missing metadata, wrong device, complete attestation, compatible wording, live-shaped noncanonical claim IDs, adversarial evidence, unknown evidence IDs, reopening, and reset.
+Nineteen deterministic scenarios cover blocking, no AI promotion, missing metadata, wrong device, complete attestation, compatible wording, live-shaped noncanonical claim IDs, adversarial evidence, unknown evidence IDs, reopening, reset, validation phases, and the bilingual legacy-source modal.
 
 ## Deployment
 
-Primary prepared route: Render using `render.yaml`. Build with `npm run build`; start with `cd dist && node server.js`; health check `/api/health`. Configure secrets in the host, never in the archive. See `DEPLOYMENT_GUIDE.md`.
+Production is live on Render at <https://evidence-gate.onrender.com> from commit `322bba49fc28a836b2c3436a5057afe49570d065`. Build with `npm run build`; start with `cd dist && node server.js`; health check `/api/health`. Configure secrets in the host, never in the archive. See `DEPLOYMENT_GUIDE.md`.
 
 ## Security
 
@@ -134,22 +150,22 @@ The server uses same-origin APIs, HTTP-only session cookies, CSP, security heade
 
 ## Demo reset
 
-Choose **Reset sample**. The endpoint restores the canonical fixture only for the current session and records a fresh reset event. No confirmation is required because judge sessions are disposable.
+Choose **Reset case**. The endpoint restores the canonical evidence case only for the current session and records a fresh reset event. No confirmation is required because judge sessions are disposable.
 
 ## Current limitations
 
 - Decision-support prototype, not certified safety or engineering approval.
-- One focused decision and one sample project.
+- One focused decision and one evidence case.
 - Human attestation can still be wrong.
 - Model extraction can miss or overstate relations.
 - In-memory state is not a production database.
-- Authentic evidence has not yet replaced the reconstructed fixture.
-- Public hosting and external evaluation are not yet complete.
+- The actuator-cycle firmware is a controlled reconstruction, not byte-identical historical firmware or physically validated pilot firmware.
+- `safe_to_proceed` is a scoped deterministic workflow state, not certified physical safety or engineering approval.
 
 ## Competition disclosure
 
-Application code was created after the strategy phase during the competition period. Earlier workspace content consisted of jury-first strategy documents. No fake Git history, deployment claim, user-adoption claim, safety certification, or feedback Session ID is included. Repository, demo, video, and `/feedback` fields remain unresolved only until they are actually created and verified.
+Application code was created after the strategy phase during the competition period. Earlier workspace content consisted of jury-first strategy documents. No fake Git history, user-adoption claim, or safety certification is included. Production and QA claims in this guide are limited to the verified final state recorded above.
 
-## Final evidence still required
+## Evidence record status
 
-The exact replacement files and metadata contracts are listed in `../EVIDENCE_REPLACEMENT_CHECKLIST.md` and `TOMORROW_PHYSICAL_EVIDENCE.md`: legacy note, current manual excerpt, controller photo, off/on measurement images, decision record, provenance manifest, citations, measurement metadata, and an authentic-run prepared fallback.
+The required legacy note, current-source summary, controller photo, off/on measurement images, decision record, provenance manifest, citations, measurement metadata, attestation, and live-derived prepared fallback are present. The legacy source remains scoped as `LEGACY_EVIDENCE` and `SUPERSEDED` only for the T16M Valve One decision.
