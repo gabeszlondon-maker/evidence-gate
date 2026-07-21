@@ -1,0 +1,61 @@
+{
+  "actor": "Gábor Juhász",
+  "actor_role": "Project owner and test operator",
+  "device_id": "kincony-t16m-bench-a",
+  "terminals": "OUT1 to COM",
+  "unit": "V DC",
+  "meter_mode": "DC voltage / Auto Range",
+  "observed_at": "2026-07-21T01:27:45.505+02:00",
+  "test_conditions": "Indoor bench observation from one continuous 4K recording. The T16M was powered from its external bench supply; USB-C was disconnected; the OUT1 solenoid valve and OUT2 pump were disconnected; the outputs were unloaded. The installed actuator-cycle firmware is a controlled 2-second/2-second reconstruction, not a byte-identical historical recovery.",
+  "procedure_ref": "FRAME_EXTRACTION_RECORD.md — Source integrity, Selected authentic observations, and Authentic safe-state QA",
+  "confirmed": true,
+  "readings": {
+    "commanded_off": {
+      "value": 1.546,
+      "evidence_id": "ev-attested-measurement-off",
+      "observed_at": "2026-07-21T01:27:45.505+02:00",
+      "source_pts_seconds": 51.505,
+      "visible_state": "OUT1 indicator dark; OUT2 indicator illuminated"
+    },
+    "commanded_on": {
+      "value": 1.189,
+      "evidence_id": "ev-attested-measurement-on",
+      "observed_at": "2026-07-21T01:27:47.505+02:00",
+      "source_pts_seconds": 53.505,
+      "visible_state": "OUT1 indicator illuminated; OUT2 indicator dark"
+    }
+  },
+  "record_id": "tm-t16m-out1-com-2026-07-21-a",
+  "approval_owner": "Gábor Juhász",
+  "approval_date": "2026-07-21",
+  "device_model": "KinCony T16M Smart Controller / ESP32-S3",
+  "hardware_revision": "Not established; no revision marking is visible on the accessible exterior",
+  "physical_terminal_mapping": "Red probe at OUTPUT 1; black probe at INPUT minus, which the operator confirmed is connected to PSU COM/0 V",
+  "load_configuration": "OUT1 solenoid valve disconnected; OUT2 pump disconnected; both outputs unloaded",
+  "firmware_state_source": "Controlled OUT1/OUT2 2-second actuator-cycle reconstruction documented in BUILD_WEEK_EVIDENCE_T16M_ACTUATOR_CYCLE_RECONSTRUCTION_2026-07-20.md",
+  "meter_make_model": "UNI-T UT139C",
+  "calibration_status": "No current calibration certificate",
+  "uncertainty_tolerance": "Not established; no certified measurement uncertainty is claimed because the meter has no current calibration certificate",
+  "ambient_conditions": "Not recorded",
+  "source_media": {
+    "private_archive": "IMG_2283.zip",
+    "private_archive_sha256": "1485363bf376c5903cc784cec09921fb75554906a05c400b41cb919695930da7",
+    "original_file": "IMG_2283.MOV",
+    "original_file_sha256": "e1c82170262d657b468dbdca8b98e666ba5da1aa1ce76c4458cc0f181755cd34",
+    "capture_device": "Apple iPhone 14 Pro",
+    "capture_started_at": "2026-07-21T01:26:54+02:00",
+    "privacy": "The private original contains location metadata. Exact location metadata is excluded from all public derivatives."
+  },
+  "attestation": {
+    "evidence_type": "Human-verified physical observation",
+    "electronic_confirmation": true,
+    "confirmation_text": "Elfogadom ès igazolom.",
+    "confirmation_language": "hu",
+    "confirmation_recorded_at": "2026-07-21T08:49:26+02:00",
+    "statement": "I, Gábor Juhász, performed and directly verified the observations recorded on 2026-07-21 in UTC+02:00. I confirm that the device was kincony-t16m-bench-a, its externally visible hardware revision was not established, and the measurement was taken across OUT1 and the operator-confirmed COM/0 V reference at INPUT minus in the stated commanded operating states. I confirm the recorded displayed values, units, meter mode/range, load-isolated conditions, and linked files are accurate to the best of my knowledge. This attestation records provenance and does not constitute certified engineering approval.",
+    "public_demo_rights_confirmed": true,
+    "location_metadata_removal_approved": true,
+    "additional_redaction_required": false
+  },
+  "interpretation_limit": "The displayed values are preserved exactly as observed. Their electrical cause is not inferred here, and they do not by themselves establish production suitability, load capability, or certified accuracy."
+}

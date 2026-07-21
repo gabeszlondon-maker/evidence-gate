@@ -1,0 +1,153 @@
+{
+  "fixture_id": "terelia-valve-1",
+  "manifest_status": "complete_for_pre_live_evidence_scope",
+  "artifacts": [
+    {
+      "evidence_id": "ev-controller-photo",
+      "path": "hardware/current-controller.jpg",
+      "title": "KinCony T16M controller identity and de-energized safe state",
+      "source_owner": "Gábor Juhász",
+      "rights_status": "owned",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21T01:28:02.006667+02:00",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "Exact source location metadata removed from the public derivative",
+        "No visual-content redaction requested"
+      ],
+      "sha256": "52c568d3e2497924264a0b1df0295a4a6e311ba96c5b44c0bbc519a31e4be65e",
+      "source_system": "Private original IMG_2283.MOV in IMG_2283.zip",
+      "source_media_sha256": "e1c82170262d657b468dbdca8b98e666ba5da1aa1ce76c4458cc0f181755cd34",
+      "photographer": "Gábor Juhász",
+      "permission_reference": "measurement/measurement-metadata.json#/attestation",
+      "approval_owner": "Gábor Juhász",
+      "approval_date": "2026-07-21"
+    },
+    {
+      "evidence_id": "ev-attested-measurement-off",
+      "path": "measurement/out1-com-off.jpg",
+      "title": "Authentic OUT1-to-COM commanded-off observation",
+      "source_owner": "Gábor Juhász",
+      "rights_status": "owned",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21T01:27:45.505+02:00",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "Exact source location metadata removed from the public derivative",
+        "No visual-content redaction requested"
+      ],
+      "sha256": "aeb5b69790d9ef351a704b25e15dfccd5b0b818a2e78956355c0c948c96244d0",
+      "source_system": "Private original IMG_2283.MOV in IMG_2283.zip at PTS 51.505 s",
+      "source_media_sha256": "e1c82170262d657b468dbdca8b98e666ba5da1aa1ce76c4458cc0f181755cd34",
+      "photographer": "Gábor Juhász",
+      "permission_reference": "measurement/measurement-metadata.json#/attestation",
+      "approval_owner": "Gábor Juhász",
+      "approval_date": "2026-07-21"
+    },
+    {
+      "evidence_id": "ev-attested-measurement-on",
+      "path": "measurement/out1-com-on.jpg",
+      "title": "Authentic OUT1-to-COM commanded-on observation",
+      "source_owner": "Gábor Juhász",
+      "rights_status": "owned",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21T01:27:47.505+02:00",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "Exact source location metadata removed from the public derivative",
+        "No visual-content redaction requested"
+      ],
+      "sha256": "675f6752e95bef41ee920e6152d9174459eb0c1cff5428d4c324b46d04795312",
+      "source_system": "Private original IMG_2283.MOV in IMG_2283.zip at PTS 53.505 s",
+      "source_media_sha256": "e1c82170262d657b468dbdca8b98e666ba5da1aa1ce76c4458cc0f181755cd34",
+      "photographer": "Gábor Juhász",
+      "permission_reference": "measurement/measurement-metadata.json#/attestation",
+      "approval_owner": "Gábor Juhász",
+      "approval_date": "2026-07-21"
+    },
+    {
+      "evidence_id": "ev-authentic-safe-state",
+      "path": "hardware/current-controller.jpg",
+      "title": "Authentic T16M de-energized safe-state observation",
+      "source_owner": "Gábor Juhász",
+      "rights_status": "owned",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21T01:28:02.006667+02:00",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "Exact source location metadata removed from the public derivative",
+        "No visual-content redaction requested"
+      ],
+      "sha256": "52c568d3e2497924264a0b1df0295a4a6e311ba96c5b44c0bbc519a31e4be65e",
+      "source_system": "Private original IMG_2283.MOV in IMG_2283.zip at PTS 68.006667 s",
+      "source_media_sha256": "e1c82170262d657b468dbdca8b98e666ba5da1aa1ce76c4458cc0f181755cd34",
+      "photographer": "Gábor Juhász",
+      "permission_reference": "measurement/measurement-metadata.json#/attestation",
+      "approval_owner": "Gábor Juhász",
+      "approval_date": "2026-07-21"
+    },
+    {
+      "evidence_id": "ev-legacy-note",
+      "path": "legacy/legacy-esp32-note.pdf",
+      "title": "Original ChatGPT export - ESP32-C3 Super Mini relay learner prototype",
+      "source_owner": "Project owner",
+      "rights_status": "Project-provided original conversation export; repository use authorized",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-05-14",
+      "device_id": "esp32-relay-prototype",
+      "revision": "ESP32-C3 Super Mini plus relay-module learner prototype",
+      "redactions": [
+        "None applied to the supplied export"
+      ],
+      "sha256": "b141b1848887665d3662b9e94144a0eafbf959f78ae4517b1a22f00434257fb9",
+      "source_system": "Original ChatGPT conversation export: Esp32 mini programozás ( prompt)",
+      "author_or_actor": "ChatGPT assistant instruction",
+      "evidence_classification": "LEGACY_EVIDENCE",
+      "decision_status": "SUPERSEDED only for the terelia-valve-1 KinCony T16M Valve One decision"
+    },
+    {
+      "evidence_id": "ev-current-manual",
+      "path": "manual/t16m-manual-excerpt.pdf",
+      "title": "KinCony T16M official-primary-source summary",
+      "source_owner": "Evidence Gate project",
+      "rights_status": "Project-authored summary of cited official KinCony primary sources",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "No manufacturer manual pages or diagrams reproduced"
+      ],
+      "sha256": "931b5408e84fe91701f5bf934faa19f42d19a6d37bd7ab155f1c202133366a84",
+      "source_system": "Official KinCony product page and official KinCony forum documentation",
+      "source_urls": [
+        "https://www.kincony.com/esp32-tiny-smart-controller-t16m-16ch-mosfet.html",
+        "https://www.kincony.com/forum/showthread.php?tid=7422"
+      ],
+      "accessed_at": "2026-07-21"
+    },
+    {
+      "evidence_id": "ev-active-decision",
+      "path": "decision/valve-1-decision.md",
+      "title": "Valve One evidence decision",
+      "source_owner": "Evidence Gate project",
+      "rights_status": "Project-authored decision record",
+      "approved_for_public_demo": true,
+      "created_at_or_observed_at": "2026-07-21",
+      "device_id": "kincony-t16m-bench-a",
+      "revision": "not established",
+      "redactions": [
+        "None"
+      ],
+      "sha256": "327e820acdba6cd28af3991c3911bf2fdb92c3363fe4f1280743ea6cca89e1e7",
+      "decision_scope": "terelia-valve-1 / KinCony T16M / Valve One",
+      "legacy_status": "SUPERSEDED only within this decision scope"
+    }
+  ],
+  "integration_note": "Authentic T16M physical observations are combined with the original legacy ChatGPT export, a project-authored summary of official KinCony sources, and the scoped Valve One decision. The legacy instruction is superseded only for this T16M decision.",
+  "attestation_ref": "measurement/measurement-metadata.json#/attestation"
+}

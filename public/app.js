@@ -121,11 +121,11 @@ function renderConflict() {
   app.innerHTML = `
     <section class="gate gate-blocked" aria-labelledby="gate-title">
       <span class="gate-icon" aria-hidden="true">×</span>
-      <div class="gate-copy"><h2 id="gate-title">Unsafe to proceed</h2><p>Two sources prescribe opposite power switching, and the current controller has not been physically validated.</p></div>
+      <div class="gate-copy"><h2 id="gate-title">Unsafe to proceed</h2><p>The legacy and current sources belong to different controller contexts, and the current decision still requires deterministic validation.</p></div>
       <div class="gate-proof"><strong>Blocked by rule 3</strong><span>Unresolved high-risk conflict</span></div>
     </section>
     ${runRecord()}
-    <div class="section-head"><div><p class="eyebrow">CONFLICT DETECTED</p><h2>One valve. Two incompatible instructions.</h2><p>The sources are preserved in their original controller context.</p></div><span class="chip chip-red">High risk</span></div>
+    <div class="section-head"><div><p class="eyebrow">CONTEXT CONFLICT DETECTED</p><h2>One decision. Two different controller architectures.</h2><p>The sources are preserved in their original controller context.</p></div><span class="chip chip-red">High risk</span></div>
     <section class="conflict-layout" aria-label="Conflicting claims">
       ${claimCard(legacyClaim, legacyEvidence, "legacy")}
       ${claimCard(currentClaim, currentEvidence, "current")}
@@ -194,9 +194,7 @@ async function analyze() {
 }
 
 function openValidation() {
-  const date = new Date();
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  document.querySelector("#observed-at").value = date.toISOString().slice(0, 16);
+  document.querySelector("#observed-at").value = "2026-07-21T01:27";
   formError.hidden = true;
   validationDialog.showModal();
 }
@@ -249,7 +247,7 @@ async function reset() {
   try {
     state = await api("/api/demo/reset", { method: "POST", body: "{}" });
     render();
-    showToast("Sample project reset. No history from the prior run remains in this session.");
+    showToast("Evidence case reset. No history from the prior run remains in this session.");
   } catch (error) { showToast(error.message); }
   finally { resetButton.disabled = false; }
 }

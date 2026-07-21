@@ -1,0 +1,53 @@
+{
+  "citations": [
+    {
+      "evidence_id": "ev-controller-photo",
+      "claim_key": "current-controller-identity",
+      "excerpt": "Visible controller markings include KinCony and T16M Smart Controller; the channel map and INPUT/OUTPUT terminal region are visible.",
+      "locator": "Full frame · lower-center controller body and terminal legend",
+      "public_label": "Current KinCony T16M controller"
+    },
+    {
+      "evidence_id": "ev-attested-measurement-off",
+      "claim_key": "out1-commanded-off-observation",
+      "excerpt": "Meter display reads 1.546 with DC, V, and Auto Range visible; OUT1 indicator is dark and OUT2 indicator is illuminated.",
+      "locator": "Full frame · meter upper-right; controller indicators lower-center; probe contacts lower-center/right",
+      "public_label": "Authentic OUT1 off-state bench observation"
+    },
+    {
+      "evidence_id": "ev-attested-measurement-on",
+      "claim_key": "out1-commanded-on-observation",
+      "excerpt": "Meter display reads 1.189 with DC, V, and Auto Range visible; OUT1 indicator is illuminated and OUT2 indicator is dark.",
+      "locator": "Full frame · meter upper-right; controller indicators lower-center; probe contacts lower-center/right",
+      "public_label": "Authentic OUT1 on-state bench observation"
+    },
+    {
+      "evidence_id": "ev-authentic-safe-state",
+      "claim_key": "controller-deenergized-safe-state",
+      "excerpt": "All T16M PWR and output indicators are dark, both meter probes are removed, and the still-powered meter displays 0.000 V DC.",
+      "locator": "Full frame · controller lower-center and meter upper-right",
+      "public_label": "Authentic T16M safe-state observation"
+    },
+    {
+      "evidence_id": "ev-legacy-note",
+      "claim_key": "legacy-esp32-relay-wiring-instruction",
+      "excerpt": "Relé GND menjen ESP32 GND-re. Relé IN menjen a kiválasztott ESP32 GPIO pinre.",
+      "locator": "Original chat export · page 8 of 10 · section 7, Relé bekötés pumpa nélkül",
+      "public_label": "Original legacy ESP32-C3 relay instruction"
+    },
+    {
+      "evidence_id": "ev-current-manual",
+      "claim_key": "current-controller-architecture",
+      "excerpt": "The KinCony T16M is identified as an ESP32-S3 controller with 16 MOSFET output channels.",
+      "locator": "Project-authored primary-source summary · page 1 · Supported statements",
+      "public_label": "Official-source T16M architecture summary"
+    },
+    {
+      "evidence_id": "ev-active-decision",
+      "claim_key": "legacy-instruction-scoped-supersession",
+      "excerpt": "The earlier ESP32-C3 Super Mini and relay-module instruction is SUPERSEDED only for the terelia-valve-1 KinCony T16M Valve One decision.",
+      "locator": "Valve One evidence decision · Decision",
+      "public_label": "Scoped Valve One evidence decision"
+    }
+  ]
+}

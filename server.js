@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import * as tls from "node:tls";
 import { createFixture } from "./lib/fixture.js";
-import { analyzeEvidence } from "./lib/openai.js";
+import { analyzeEvidence, preparedFallbackAvailable } from "./lib/openai.js";
 import { applyAnalysis, submitAttestation } from "./lib/rules.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -119,7 +119,7 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   try {
     if (req.method === "GET" && url.pathname === "/api/health") {
-      return json(res, 200, { status: "ok", openaiConfigured: Boolean(process.env.OPENAI_API_KEY), fallbackAvailable: true });
+      return json(res, 200, { status: "ok", openaiConfigured: Boolean(process.env.OPENAI_API_KEY), fallbackAvailable: preparedFallbackAvailable() });
     }
     if (url.pathname.startsWith("/api/")) {
       const session = getSession(req, res);

@@ -28,9 +28,9 @@ function completeAttestation(overrides = {}) {
     deviceId: "kincony-t16m-bench-a",
     terminals: "OUT1 to COM",
     operatingState: "commanded on",
-    value: 12.2,
+    value: 1.189,
     unit: "V DC",
-    observedAt: "2026-07-19T09:00:00.000Z",
+    observedAt: "2026-07-21T01:27:47.505+02:00",
     confirmed: true,
     ...overrides
   };
@@ -147,8 +147,8 @@ test("conflict origin is derived from initial evidence metadata without changing
   assert.equal(origin.current.controller, "KinCony T16M");
   assert.equal(origin.validation.missing, true);
   assert.equal(origin.validation.label, "Missing before attestation");
-  assert.deepEqual(origin.legacy.labels, ["Reconstructed evidence", "Sample evidence"]);
-  assert.deepEqual(origin.current.labels, ["Sample evidence"]);
+  assert.deepEqual(origin.legacy.labels, ["Real evidence"]);
+  assert.deepEqual(origin.current.labels, ["Real evidence"]);
   assert.equal(origin.legacy.evidenceId, "ev-legacy-note");
   assert.equal(origin.current.evidenceId, "ev-controller-photo");
   assert.deepEqual(state, before);
@@ -166,7 +166,7 @@ test("conflict origin reflects accepted attestation from application state", () 
   const origin = deriveConflictOrigin(result.state);
   assert.equal(origin.validation.missing, false);
   assert.equal(origin.validation.evidenceId, "ev-attested-measurement");
-  assert.deepEqual(origin.validation.labels, ["Sample evidence"]);
-  assert.match(origin.validation.detail, /12\.2 V DC across OUT1 to COM/);
+  assert.deepEqual(origin.validation.labels, ["Real evidence"]);
+  assert.match(origin.validation.detail, /1\.189 V DC across OUT1 to COM/);
   assert.equal(result.state.projectState, "safe_to_proceed");
 });

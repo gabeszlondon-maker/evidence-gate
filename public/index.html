@@ -16,16 +16,16 @@
         <span>EVIDENCE GATE</span>
       </a>
       <div class="top-actions">
-        <span class="sample-pill"><span aria-hidden="true">●</span> Sample project</span>
-        <button class="button button-quiet" id="reset-button" type="button">Reset sample</button>
+        <span class="sample-pill"><span aria-hidden="true">●</span> Evidence case</span>
+        <button class="button button-quiet" id="reset-button" type="button">Reset case</button>
       </div>
     </header>
 
     <main id="main" class="shell" tabindex="-1">
-      <div class="fixture-warning" role="note"><strong>Reconstructed demo fixture — authentic evidence replacement pending.</strong><span>Software workflow only; no authentic physical evidence is claimed in this build.</span></div>
+      <div class="fixture-warning" role="note"><strong>Mixed-source case record.</strong><span>Authentic T16M physical observations are distinguished from the original legacy export and the project-authored official-source summary.</span></div>
       <section class="decision-header" aria-labelledby="decision-title">
         <div>
-          <p class="eyebrow" id="project-label">TERELIA GARDEN · VALVE 1</p>
+          <p class="eyebrow" id="project-label">EVIDENCE GATE · VALVE ONE</p>
           <h1 id="decision-title">Can we approve today’s Valve 1 wiring instruction?</h1>
           <p class="decision-scope">Current decision scope: KinCony T16M · OUT1 / COM</p>
         </div>
@@ -38,7 +38,7 @@
         <ol>
           <li>Analyze the three preloaded sources.</li>
           <li>Inspect the blocked decision and cited conflict.</li>
-          <li>Use the sample measurement and attest its context.</li>
+          <li>Inspect the authentic measurement candidate and its attested context.</li>
           <li>Open the cited current instruction and audit trail.</li>
         </ol>
       </section>
@@ -65,17 +65,17 @@
     <dialog id="validation-dialog" class="dialog dialog-wide">
       <form id="attestation-form" method="dialog">
         <div class="dialog-head"><div><p class="eyebrow">VALIDATION REQUIRED</p><h2>Attest the current observation</h2></div><button class="icon-button" data-close-dialog="validation-dialog" aria-label="Close validation">×</button></div>
-        <div class="fallback-callout"><span aria-hidden="true">i</span><p><strong>Sample validation evidence.</strong> The candidate reading is prepared for this reconstructed fixture. It becomes accepted only after you confirm its context.</p></div>
+        <div class="fallback-callout"><span aria-hidden="true">i</span><p><strong>Authentic measurement candidate.</strong> The displayed value comes from the attested physical-evidence package. Application state changes only after the form context is explicitly confirmed.</p></div>
         <div class="measurement-card">
-          <div class="meter-visual" aria-label="Illustrative multimeter display reading 12.2 volts"><span>12.2</span><small>V DC</small></div>
-          <div><span class="candidate-label">AI-extracted candidate — not yet verified</span><h3>12.2 V</h3><p>OUT1 to COM · commanded on</p></div>
+          <div class="meter-visual" aria-label="Recorded multimeter observation reading 1.189 volts DC"><span>1.189</span><small>V DC</small></div>
+          <div><span class="candidate-label">Evidence candidate — application state not yet updated</span><h3>1.189 V DC</h3><p>OUT1 to COM · commanded on · authentic observation</p></div>
         </div>
         <div class="form-grid">
-          <label>Verified by<input name="actor" value="Demo reviewer" required /></label>
+          <label>Verified by<input name="actor" value="Gábor Juhász" required /></label>
           <label>Device<select name="deviceId" required><option value="kincony-t16m-bench-a">KinCony T16M · Bench A</option></select></label>
           <label>Terminals<input name="terminals" value="OUT1 to COM" required /></label>
           <label>Operating state<select name="operatingState" required><option value="commanded on">Commanded on</option><option value="commanded off">Commanded off</option></select></label>
-          <label>Value<input name="value" type="number" step="0.1" value="12.2" required /></label>
+          <label>Value<input name="value" type="number" step="0.001" value="1.189" required /></label>
           <label>Unit<select name="unit" required><option value="V DC">V DC</option></select></label>
           <label class="span-2">Observed at<input name="observedAt" type="datetime-local" id="observed-at" required /></label>
         </div>

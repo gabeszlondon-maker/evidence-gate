@@ -1,8 +1,12 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { parseEvidenceValidationPhase, requiredEvidenceFilesForPhase } from "../lib/evidence-validation-phase.js";
+import { validateAnalysis } from "../lib/schemas.js";
 
 const root = resolve(process.cwd());
 const evidenceRoot = join(root, "sample-data", "terelia-valve-1", "evidence");
+const phase = parseEvidenceValidationPhase(process.argv.slice(2));
 const report = {
   missing_evidence: [],
   placeholder_evidence_still_present: [],
@@ -11,15 +15,7 @@ const report = {
   missing_measurement_metadata: []
 };
 
-const requiredFiles = [
-  "legacy/legacy-esp32-note.pdf",
-  "manual/t16m-manual-excerpt.pdf",
-  "hardware/current-controller.jpg",
-  "measurement/out1-com-off.jpg",
-  "measurement/out1-com-on.jpg",
-  "decision/valve-1-decision.md",
-  "analysis/prepared-analysis.json"
-];
+const requiredFiles = requiredEvidenceFilesForPhase(phase);
 const requiredEvidenceIds = [
   "ev-legacy-note",
   "ev-current-manual",
@@ -86,6 +82,11 @@ if (manifest) {
     for (const field of fields) if (entry[field] === undefined || entry[field] === null || entry[field] === "") report.missing_provenance.push(`${id}: ${field} missing`);
     if (entry.approved_for_public_demo !== true) report.missing_provenance.push(`${id}: approved_for_public_demo must be true`);
     if (!/^[a-f0-9]{64}$/.test(String(entry.sha256 || ""))) report.missing_provenance.push(`${id}: sha256 must be 64 lowercase hexadecimal characters`);
+    const artifactPath = entry.path ? join(evidenceRoot, entry.path) : null;
+    if (artifactPath && existsSync(artifactPath) && statSync(artifactPath).isFile() && /^[a-f0-9]{64}$/.test(String(entry.sha256 || ""))) {
+      const actualHash = createHash("sha256").update(readFileSync(artifactPath)).digest("hex");
+      if (actualHash !== entry.sha256) report.missing_provenance.push(`${id}: sha256 does not match ${entry.path}`);
+    }
   }
 }
 
@@ -111,7 +112,36 @@ if (measurement) {
   }
 }
 
+function modelControlledStateKeys(value, path = "$") {
+  if (!value || typeof value !== "object") return [];
+  const found = [];
+  for (const [key, child] of Object.entries(value)) {
+    const childPath = `${path}.${key}`;
+    if (["truthStatus", "projectState", "gate", "verified", "safe"].includes(key)) found.push(childPath);
+    found.push(...modelControlledStateKeys(child, childPath));
+  }
+  return found;
+}
+
+if (phase !== "pre-live") {
+  const prepared = readJson("analysis/prepared-analysis.json", "missing_evidence");
+  if (prepared) {
+    if (prepared.schema_version !== "evidence-analysis.v1") report.missing_provenance.push("prepared-analysis.json: schema_version must be evidence-analysis.v1");
+    if (!String(prepared.label || "").includes("successful live OpenAI response")) report.missing_provenance.push("prepared-analysis.json: live-source label missing");
+    if (prepared.source?.mode !== "live_openai") report.missing_provenance.push("prepared-analysis.json: source.mode must be live_openai");
+    if (prepared.source?.requested_model !== "gpt-5.6-luna") report.missing_provenance.push("prepared-analysis.json: requested_model must be gpt-5.6-luna");
+    if (prepared.source?.returned_model !== "gpt-5.6-luna") report.missing_provenance.push("prepared-analysis.json: returned_model must be gpt-5.6-luna");
+    if (!/^resp_[A-Za-z0-9_-]+$/.test(String(prepared.source?.response_id || ""))) report.missing_provenance.push("prepared-analysis.json: valid response_id missing");
+    if (!Number.isFinite(Date.parse(prepared.source?.completed_at || ""))) report.missing_provenance.push("prepared-analysis.json: valid completed_at missing");
+    if (prepared.source?.model_claims_verified !== false) report.missing_provenance.push("prepared-analysis.json: model_claims_verified must remain false");
+    const analysisValidation = validateAnalysis(prepared.analysis, new Set(requiredEvidenceIds));
+    if (!analysisValidation.ok) report.missing_evidence.push(`prepared-analysis.json: ${analysisValidation.error}`);
+    for (const stateKey of modelControlledStateKeys(prepared.analysis)) report.missing_evidence.push(`prepared-analysis.json: model-controlled state key forbidden at ${stateKey}`);
+  }
+}
+
 let issueCount = 0;
+process.stdout.write(`Evidence validation phase: ${phase}\n`);
 for (const [category, issues] of Object.entries(report)) {
   process.stdout.write(`\n${category.replaceAll("_", " ").toUpperCase()}\n`);
   if (!issues.length) process.stdout.write("  none\n");

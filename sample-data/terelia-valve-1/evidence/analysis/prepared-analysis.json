@@ -1,0 +1,156 @@
+{
+  "schema_version": "evidence-analysis.v1",
+  "label": "Prepared analysis fallback - generated from a successful live OpenAI response",
+  "source": {
+    "mode": "live_openai",
+    "requested_model": "gpt-5.6-luna",
+    "returned_model": "gpt-5.6-luna",
+    "response_id": "resp_04d70c8e927d1911006a5f3aeedd38819d956e8f821c5363d3",
+    "completed_at": "2026-07-21T09:25:11.461Z",
+    "model_claims_verified": false
+  },
+  "analysis": {
+    "run_summary": "The supplied evidence identifies the current controller and provides a legacy relay-wiring note, but it does not establish the correct Valve 1 wiring for KinCony T16M OUT1 / COM. Approval should not be based on this evidence alone.",
+    "evidence_context": {
+      "device_id": "kincony-t16m-bench-a",
+      "version": "Current controller",
+      "ambiguities": [
+        "The legacy wiring note concerns a different ESP32-C3 relay prototype, not the KinCony T16M.",
+        "No evidence explicitly maps Valve 1 to OUT1 and COM.",
+        "No evidence specifies the T16M output electrical behavior, common/return wiring, load requirements, or terminal polarity.",
+        "The photograph shows terminal markings but does not provide a verified wiring interpretation.",
+        "No continuity, voltage, current, or functional measurements are provided."
+      ]
+    },
+    "claims": [
+      {
+        "local_id": "claim-legacy-1",
+        "subject_key": "relay",
+        "predicate_key": "ground_connection",
+        "value": "Connect relay GND to ESP32 GND",
+        "unit": null,
+        "context": {
+          "mode": "relay prototype",
+          "location": null
+        },
+        "evidence_id": "ev-legacy-note",
+        "source_excerpt": "Relé GND menjen ESP32 GND-re.",
+        "source_locator": "Original chat export · page 8 of 10 · section 7, Relé bekötés pumpa nélkül",
+        "missing_context": [
+          "Applicable controller and exact hardware are not established for the T16M.",
+          "No confirmation that the relay wiring rule applies to a valve connected to a MOSFET output.",
+          "No electrical specifications or safety constraints are provided."
+        ]
+      },
+      {
+        "local_id": "claim-legacy-2",
+        "subject_key": "relay",
+        "predicate_key": "input_connection",
+        "value": "Connect relay IN to the selected ESP32 GPIO pin",
+        "unit": null,
+        "context": {
+          "mode": "relay prototype",
+          "location": null
+        },
+        "evidence_id": "ev-legacy-note",
+        "source_excerpt": "Relé IN menjen a kiválasztott ESP32 GPIO pinre.",
+        "source_locator": "Original chat export · page 8 of 10 · section 7, Relé bekötés pumpa nélkül",
+        "missing_context": [
+          "The selected GPIO is unspecified.",
+          "The note concerns an ESP32-C3 Super Mini prototype rather than the T16M output terminal.",
+          "No evidence equates the relay IN connection with T16M OUT1."
+        ]
+      },
+      {
+        "local_id": "claim-current-1",
+        "subject_key": "kincony_t16m",
+        "predicate_key": "controller_platform",
+        "value": "ESP32-S3",
+        "unit": null,
+        "context": {
+          "mode": "current controller",
+          "location": null
+        },
+        "evidence_id": "ev-current-manual",
+        "source_excerpt": "The KinCony T16M is identified as an ESP32-S3 controller with 16 MOSFET output channels.",
+        "source_locator": "Project-authored primary-source summary · page 1 · Supported statements",
+        "missing_context": [
+          "The excerpt does not specify OUT1 / COM wiring or output polarity.",
+          "The supplied source is described as a project-authored summary, not the full manufacturer wiring diagram."
+        ]
+      },
+      {
+        "local_id": "claim-current-2",
+        "subject_key": "kincony_t16m",
+        "predicate_key": "output_channel_count",
+        "value": 16,
+        "unit": "MOSFET output channels",
+        "context": {
+          "mode": "current controller",
+          "location": null
+        },
+        "evidence_id": "ev-current-manual",
+        "source_excerpt": "The KinCony T16M is identified as an ESP32-S3 controller with 16 MOSFET output channels.",
+        "source_locator": "Project-authored primary-source summary · page 1 · Supported statements",
+        "missing_context": [
+          "The excerpt does not define the terminal arrangement or COM reference for Valve 1.",
+          "No load voltage/current rating is provided."
+        ]
+      },
+      {
+        "local_id": "claim-photo-1",
+        "subject_key": "kincony_t16m_controller",
+        "predicate_key": "visible_markings",
+        "value": "KinCony and T16M Smart Controller markings are visible",
+        "unit": null,
+        "context": {
+          "mode": "photograph",
+          "location": "lower-center controller body"
+        },
+        "evidence_id": "ev-controller-photo",
+        "source_excerpt": "Visible controller markings include KinCony and T16M Smart Controller; the channel map and INPUT/OUTPUT terminal region are visible.",
+        "source_locator": "Full frame · lower-center controller body and terminal legend",
+        "missing_context": [
+          "The actual terminal labels and their electrical meaning are not transcribed in the evidence.",
+          "A photograph alone does not verify wiring, polarity, or safe operation.",
+          "Valve 1 connection to OUT1 / COM is not explicitly shown."
+        ]
+      }
+    ],
+    "candidate_relations": [
+      {
+        "left_claim": "claim-legacy-1",
+        "right_claim": "claim-current-1",
+        "type": "different_context",
+        "reason": "The ground-connection instruction is from an ESP32-C3 relay prototype, while the current device is identified as a KinCony T16M using ESP32-S3.",
+        "possible_consequence": "Applying the legacy instruction to the current controller may produce an incorrect or incomplete wiring scheme.",
+        "risk_level": "high"
+      },
+      {
+        "left_claim": "claim-legacy-2",
+        "right_claim": "claim-current-2",
+        "type": "different_context",
+        "reason": "The legacy instruction concerns connecting a relay input to a selected GPIO, whereas the current evidence describes MOSFET output channels and does not equate them to relay GPIO wiring.",
+        "possible_consequence": "Treating relay IN guidance as direct guidance for OUT1 could result in miswiring or damage to the controller or valve circuit.",
+        "risk_level": "high"
+      },
+      {
+        "left_claim": "claim-current-1",
+        "right_claim": "claim-current-2",
+        "type": "supports",
+        "reason": "Both statements describe the current T16M as an ESP32-S3-based controller with MOSFET output channels.",
+        "possible_consequence": "They identify the device class but do not establish the required Valve 1 terminal connections.",
+        "risk_level": "low"
+      },
+      {
+        "left_claim": "claim-photo-1",
+        "right_claim": "claim-current-2",
+        "type": "supports",
+        "reason": "The photograph identifies the current T16M controller and shows a channel map and terminal region consistent with the described controller.",
+        "possible_consequence": "The image may help locate terminals, but it does not verify electrical behavior or wiring correctness.",
+        "risk_level": "low"
+      }
+    ],
+    "evidence_sufficiency": "insufficient"
+  }
+}
