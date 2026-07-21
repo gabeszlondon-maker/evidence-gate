@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createFixture, preparedAnalysis } from "../lib/fixture.js";
 import { applyAnalysis, introduceNewMaterialEvidence, submitAttestation } from "../lib/rules.js";
 import { validateAnalysis } from "../lib/schemas.js";
+import { deriveConflictOrigin } from "../public/conflict-origin.js";
 
 function run() {
   const fixture = createFixture();
@@ -136,4 +137,36 @@ test("fixture reset is idempotent", () => {
   assert.deepEqual(first.evidence.map((item) => item.id), second.evidence.map((item) => item.id));
   assert.equal(first.claims.length, 0);
   assert.equal(second.claims.length, 0);
+});
+
+test("conflict origin is derived from initial evidence metadata without changing state", () => {
+  const state = createFixture();
+  const before = structuredClone(state);
+  const origin = deriveConflictOrigin(state);
+  assert.equal(origin.legacy.controller, "ESP32-C3 Super Mini prototype");
+  assert.equal(origin.current.controller, "KinCony T16M");
+  assert.equal(origin.validation.missing, true);
+  assert.equal(origin.validation.label, "Missing before attestation");
+  assert.deepEqual(origin.legacy.labels, ["Reconstructed evidence", "Sample evidence"]);
+  assert.deepEqual(origin.current.labels, ["Sample evidence"]);
+  assert.equal(origin.legacy.evidenceId, "ev-legacy-note");
+  assert.equal(origin.current.evidenceId, "ev-controller-photo");
+  assert.deepEqual(state, before);
+});
+
+test("conflict origin explains context reuse without encoding a gate result", () => {
+  const origin = deriveConflictOrigin(run());
+  assert.match(origin.explanation, /legacy instruction cannot be automatically reused/i);
+  assert.match(origin.explanation, /no current OUT1-to-COM physical observation has been attested/i);
+  assert.doesNotMatch(origin.explanation, /safe|unsafe/i);
+});
+
+test("conflict origin reflects accepted attestation from application state", () => {
+  const result = submitAttestation(run(), completeAttestation());
+  const origin = deriveConflictOrigin(result.state);
+  assert.equal(origin.validation.missing, false);
+  assert.equal(origin.validation.evidenceId, "ev-attested-measurement");
+  assert.deepEqual(origin.validation.labels, ["Sample evidence"]);
+  assert.match(origin.validation.detail, /12\.2 V DC across OUT1 to COM/);
+  assert.equal(result.state.projectState, "safe_to_proceed");
 });

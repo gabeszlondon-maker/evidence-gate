@@ -1,3 +1,5 @@
+import { deriveConflictOrigin } from "./conflict-origin.js";
+
 const app = document.querySelector("#app");
 const resetButton = document.querySelector("#reset-button");
 const guideButton = document.querySelector("#guide-button");
@@ -45,6 +47,35 @@ function evidenceCard(item) {
   </article>`;
 }
 
+function originEvidence(entry, eyebrow) {
+  const labelChips = entry.labels.map((label) => `<span class="origin-label">${escapeHtml(label)}</span>`).join("");
+  return `<article class="origin-source">
+    <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+    <h3>${escapeHtml(entry.controller)}</h3>
+    <p>${escapeHtml(entry.title)}</p>
+    <div class="origin-labels" aria-label="Evidence classification">${labelChips}</div>
+    <span class="locator">${escapeHtml(entry.locator)}</span>
+    ${entry.evidenceId ? `<button class="text-button" data-source="${escapeHtml(entry.evidenceId)}" type="button">View original source citation</button>` : ""}
+  </article>`;
+}
+
+function conflictOriginPanel() {
+  const origin = deriveConflictOrigin(state);
+  const validationLabels = origin.validation.labels.map((label) => `<span class="origin-label">${escapeHtml(label)}</span>`).join("");
+  return `<section class="origin-panel" aria-labelledby="origin-title">
+    <div class="origin-heading"><div><p class="eyebrow">READ-ONLY CONTEXT</p><h2 id="origin-title">Origin of the conflict</h2></div><span class="chip">Derived from project evidence</span></div>
+    <div class="origin-grid">
+      ${originEvidence(origin.legacy, "LEGACY SOURCE BELONGS TO")}
+      ${originEvidence(origin.current, "CURRENT CONTROLLER")}
+    </div>
+    <div class="origin-validation ${origin.validation.missing ? "is-missing" : "is-present"}">
+      <div><p class="eyebrow">CURRENT OUT1-TO-COM PHYSICAL VALIDATION</p><strong>${escapeHtml(origin.validation.label)}</strong><p>${escapeHtml(origin.validation.detail)}</p>${validationLabels ? `<div class="origin-labels">${validationLabels}</div>` : ""}</div>
+      ${origin.validation.evidenceId ? `<button class="text-button" data-source="${escapeHtml(origin.validation.evidenceId)}" type="button">View attestation citation</button>` : ""}
+    </div>
+    <div class="origin-explanation"><strong>Why the legacy instruction cannot be automatically reused</strong><p>${escapeHtml(origin.explanation)}</p></div>
+  </section>`;
+}
+
 function runRecord() {
   if (!state.analysisRun) return "";
   const run = state.analysisRun;
@@ -64,6 +95,7 @@ function renderReview() {
     </section>
     <div class="section-head"><div><p class="eyebrow">EVIDENCE INBOX</p><h2>Three sources shape this decision</h2><p>Each source keeps its device context, date, and exact excerpt.</p></div><span class="chip">3 ready</span></div>
     <section class="evidence-grid" aria-label="Project evidence">${state.evidence.map(evidenceCard).join("")}</section>
+    ${conflictOriginPanel()}
     <div class="primary-row"><p>GPT-5.6 is attempted server-side. If unavailable, the product uses an unmistakably labelled prepared analysis and keeps deterministic authority in code.</p><button class="button button-primary" id="analyze-button" type="button">Analyze current evidence →</button></div>`;
   document.querySelector("#analyze-button").addEventListener("click", analyze);
   bindSourceButtons();
@@ -98,6 +130,7 @@ function renderConflict() {
       ${claimCard(legacyClaim, legacyEvidence, "legacy")}
       ${claimCard(currentClaim, currentEvidence, "current")}
     </section>
+    ${conflictOriginPanel()}
     <div class="consequence"><span class="consequence-icon" aria-hidden="true">!</span><div><strong>Why this matters</strong><p>${escapeHtml(conflict.consequence)}</p></div></div>
     <section class="validation-card" aria-labelledby="validation-title">
       <div><p class="eyebrow">NEXT REQUIRED ACTION</p><h3 id="validation-title">Validate current output behavior</h3><p>${escapeHtml(state.validationTask.requiredObservation)}</p><div class="task-list"><span class="chip">Current T16M</span><span class="chip">OUT1 / COM</span><span class="chip">Off + on state</span><span class="chip">Human attestation</span></div></div>
@@ -118,6 +151,7 @@ function renderResolved() {
     </section>
     ${runRecord()}
     <div class="section-head"><div><p class="eyebrow">PROJECT TRUTH UPDATED</p><h2>The change was earned by attested evidence</h2><p>The old note remains visible, but no longer governs this decision.</p></div><span class="chip chip-green">Conflict resolved</span></div>
+    ${conflictOriginPanel()}
     <section class="before-after" aria-label="Before and after resolution">
       <div><p class="eyebrow">BEFORE</p><h3>Conflicting controller instructions</h3><p>No current measurement. High-risk work remained blocked.</p></div>
       <div><p class="eyebrow">AFTER</p><h3>Current behavior attested</h3><p>${escapeHtml(measurement.value)} ${escapeHtml(measurement.unit)} at ${escapeHtml(measurement.terminals)} · ${escapeHtml(measurement.operatingState)}.</p></div>
